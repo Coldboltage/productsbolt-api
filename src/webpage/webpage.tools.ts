@@ -66,4 +66,51 @@ export class WebpageTools {
     // This ensures pretty JSON instead of one-line escaped string
     return result;
   }
+
+  @Tool({
+    name: 'find_price_outliers_for_review_with_edition_match_true_in_stock',
+    description:
+      'Lists in-stock product pages where the edition matched, but the scraped price is outside ' +
+      'the allowed threshold (too high or too low). These may be false positives, such as the wrong product, ' +
+      'packaging or a bad price extraction, and should be reviewed.\n' +
+      'Key fields:\n' +
+      '- price / euroPrice: price scraped from the page (GBP / EUR)\n' +
+      '- reason: why the page was judged a match\n' +
+      "- shopProduct.name: the shop's listing name\n" +
+      "- shopProduct.product.price: the product's original launch price, used as the threshold reference",
+  })
+  async findAllPriceMatchEditionMatchInStock() {
+    return this.webpageService.findAllPriceMatchEditionMatch();
+  }
+
+  @Tool({
+    name: 'find_price_outliers_for_review_with_edition_match_true',
+    description:
+      'Lists in-stock product pages where the edition matched, but the scraped price is outside ' +
+      'the allowed threshold (too high or too low). These may be false positives, such as the wrong product, ' +
+      'packaging or a bad price extraction, and should be reviewed.\n' +
+      'Key fields:\n' +
+      '- price / euroPrice: price scraped from the page (GBP / EUR)\n' +
+      '- reason: why the page was judged a match\n' +
+      "- shopProduct.name: the shop's listing name\n" +
+      "- shopProduct.product.price: the product's original launch price, used as the threshold reference. The product may not be instock",
+  })
+  async findAllPriceMatchEditionMatch() {
+    return this.webpageService.findAllPriceMatchEditionMatch();
+  }
+
+  @Tool({
+    name: 'update_inspected_webpage',
+    description:
+      'Set a webpage to be inspected with true or false. Where a page has been inspected means it is the correct page for the product and thus can be set to true',
+    parameters: z.object({
+      state: z.coerce
+        .boolean()
+        .describe('true when page is the correct page for the product'),
+      id: z.string().describe('UUID of webpage to inspect'),
+    }),
+  })
+  async updateInspected(id: string, state: boolean) {
+    return this.webpageService.updateInspected(id, state);
+  }
 }

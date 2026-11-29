@@ -2,6 +2,7 @@ import { Injectable } from '@nestjs/common';
 import { CreateAuthDto } from './dto/create-auth.dto';
 import { UpdateAuthDto } from './dto/update-auth.dto';
 import { JwtService } from '@nestjs/jwt';
+import { SignJwtDto } from './dto/sign-jwt.dto';
 
 @Injectable()
 export class AuthService {
@@ -26,9 +27,12 @@ export class AuthService {
     return `This action removes a #${id} auth`;
   }
 
-  test() {
+  test(signJwtDto: SignJwtDto) {
     return {
-      access_token: this.jwtService.sign({ userId: '', username: '' }),
+      access_token: this.jwtService.sign({
+        userId: '',
+        username: signJwtDto.username,
+      }),
     };
   }
 }

@@ -10,6 +10,7 @@ import {
 import { AuthService } from './auth.service';
 import { CreateAuthDto } from './dto/create-auth.dto';
 import { UpdateAuthDto } from './dto/update-auth.dto';
+import { SignJwtDto } from './dto/sign-jwt.dto';
 
 @Controller('auth')
 export class AuthController {
@@ -25,14 +26,14 @@ export class AuthController {
     return this.authService.findAll();
   }
 
-  @Get('test')
-  test() {
-    return this.authService.test();
-  }
-
   @Get(':id')
   findOne(@Param('id') id: string) {
     return this.authService.findOne(+id);
+  }
+
+  @Post('test')
+  test(@Body() signJwtDto: SignJwtDto) {
+    return this.authService.test(signJwtDto);
   }
 
   @Patch(':id')
