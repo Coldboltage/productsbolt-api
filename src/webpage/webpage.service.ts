@@ -825,7 +825,8 @@ export class WebpageService {
   //   name: 'updateAllPages',
   // })
   // rate relief
-  @Cron(`0 */6 * * *`)
+  // @Cron(`0 */6 * * *`)
+  @Cron(CronExpression.EVERY_DAY_AT_MIDNIGHT)
   async updateAllPages(): Promise<void> {
     // Already doing high priority every 5 minutes
     const webPages = await this.findAllNonHighPriority();
@@ -909,9 +910,14 @@ export class WebpageService {
 
   // @Cron(CronExpression.EVERY_5_MINUTES, {
   // rate relief
-  @Cron(CronExpression.EVERY_HOUR, {
-    name: 'updateHighPriorityWebpages',
-  })
+  // @Cron(CronExpression.EVERY_HOUR,
+  @Cron(
+    CronExpression.EVERY_8_HOURS,
+
+    {
+      name: 'updateHighPriorityWebpages',
+    },
+  )
   async updateHighPriorityWebpages(): Promise<void> {
     const webPages = await this.findAllHighPriority();
     this.logger.log(webPages.length);

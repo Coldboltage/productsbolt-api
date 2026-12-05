@@ -84,7 +84,10 @@ export class ShopService implements OnApplicationBootstrap {
     });
   }
 
-  @Cron(CronExpression.EVERY_12_HOURS, {
+  // @Cron(CronExpression.EVERY_12_HOURS, {
+  //   name: 'updateSitemap',
+  // })
+  @Cron('0 0 */2 * *', {
     name: 'updateSitemap',
   })
   @Span('ShopService.updateSitemap')
