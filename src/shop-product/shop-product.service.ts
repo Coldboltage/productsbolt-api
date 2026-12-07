@@ -131,6 +131,11 @@ export class ShopProductService {
       });
     });
     const response = await Promise.all(shopProductsPromises);
+    await this.shopService.singleCloudflareTest(shop.id);
+    await new Promise((r) => setTimeout(() => r, 10000));
+    this.headfulClient.emit('shopifyCheck', shop);
+    await new Promise((r) => setTimeout(() => r, 10000));
+    await this.shopService.updateSpecificShopSitemap(shop.id);
     // Setup a sitemap emit to the worker for this shop
     this.logger.log(response);
     return response;

@@ -67,9 +67,10 @@ export class ShopService implements OnApplicationBootstrap {
           sitemapUrl: {},
         } as Partial<Sitemap>,
       });
-      await this.updateSpecificShopSitemap(entity.id);
       this.eventEmitter.emit('shop.created', entity);
-      this.headfulClient.emit('shopifyCheck', entity);
+      // this.headfulClient.emit('shopifyCheck', entity);
+      // await this.updateSpecificShopSitemap(entity.id);
+
       return entity;
     } catch (error) {
       throw new ConflictException('shop_already_created');
