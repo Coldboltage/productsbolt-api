@@ -632,9 +632,9 @@ export class ShopService implements OnApplicationBootstrap {
 
   async singleCloudflareTest(shopId: string) {
     const shopEntity = await this.findOne(shopId);
-    if (shopEntity.sitemapEntity.isShopifySite === true) {
-      throw new BadRequestException('shop_is_shopify');
-    }
+    // if (shopEntity.sitemapEntity.isShopifySite === true) {
+    //   throw new BadRequestException('shop_is_shopify');
+    // }
 
     this.headlessClient.emit('cloudflare-test', shopEntity);
   }

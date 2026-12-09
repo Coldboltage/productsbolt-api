@@ -131,10 +131,35 @@ export class ShopProductService {
       });
     });
     const response = await Promise.all(shopProductsPromises);
+
+    // Is it a cloudflare site basic check?
     await this.shopService.singleCloudflareTest(shop.id);
-    await new Promise((r) => setTimeout(() => r, 10000));
+    await new Promise<void>((r) => setTimeout(r, 10000));
+
+    // Is it shopifySite?
     this.headfulClient.emit('shopifyCheck', shop);
-    await new Promise((r) => setTimeout(() => r, 10000));
+    await new Promise<void>((r) => setTimeout(r, 10000));
+
+    // If it is a shopifySite, does it have a collection?
+    const updatedShopifyShop = await this.shopService.findOne(shop.id);
+    if (updatedShopifyShop.sitemapEntity.isShopifySite) {
+      this.logger.log('If it is a shopifySite, does it have a collection?');
+      await this.shopService.testShopifySiteCollection(shop.id);
+      await new Promise<void>((r) => setTimeout(r, 25000));
+    }
+
+    // While checking the shopifySite, did you learn properly if you were cloudflare?
+    const updatedCollectionsShop = await this.shopService.findOne(shop.id);
+    if (updatedCollectionsShop.cloudflare) {
+      this.logger.log(
+        "We can now access the site as we will use a browser and see if it's collection or not",
+      );
+
+      // We can now access the site as we will use a browser and see if it's collection or not
+      await this.shopService.testShopifySiteCollection(shop.id);
+      await new Promise<void>((r) => setTimeout(r, 25000));
+    }
+
     await this.shopService.updateSpecificShopSitemap(shop.id);
     // Setup a sitemap emit to the worker for this shop
     this.logger.log(response);
@@ -2073,7 +2098,9 @@ export class ShopProductService {
         candidatePages: {
           candidatePageCache: true,
         },
-        shop: true,
+        shop: {
+          sitemapEntity: true,
+        },
         product: true,
       },
     });

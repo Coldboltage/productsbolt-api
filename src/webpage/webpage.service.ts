@@ -1183,8 +1183,16 @@ export class WebpageService {
       webpage.shopProduct.populated = false;
       await this.shopProductService.update(webpage.shopProduct.id, {
         populated: false,
+        links: [],
       });
     }
+
+    // Get new links
+    await this.shopProductService.manualUpdateIndividualShopProductsImmediateLinks(
+      webpage.shopProduct.id,
+      true,
+    );
+
     this.eventEmitter.emit('webpage.remove', {
       url: webpage.url,
       shopProductId: webpage.shopProduct.id,
